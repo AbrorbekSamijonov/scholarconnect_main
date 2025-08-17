@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home | ScholarConnect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #667eea 50%, #764ba2 75%, #667eea 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(163, 191, 250, 0.2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background: rgba(26, 42, 68, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .logo-img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+      transition: all 0.3s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle div {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+      margin: 4px 0;
+      transition: 0.4s;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255, 215, 0, 0.3); /* golden hover */
+      font-size: 1.15rem;
+    }
+
+    nav ul li a.active {
+      background: #dec014;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* AUTH BUTTONS */
+    .auth-buttons {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .auth-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .login-btn {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: transparent;
+    }
+
+    .login-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .signup-btn {
+      background: linear-gradient(45deg, #FFD700, #FFB400);
+      color: #1a2a44;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      color: white;
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-button {
+      background: linear-gradient(45deg, #FFD700, #FFB400); /* golden gradient */
+      color: #1a2a44;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+
+    .features {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 4rem 2rem;
+      margin: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .features h2 {
+      text-align: center;
+      color: #1a2a44;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #FFD700;
+    }
+
+    .feature-card h3 {
+      color: #1a2a44;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .feature-card p {
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .nav-container {
+        width: 100%;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-center {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav-center.active {
+        display: flex;
+      }
+
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+      }
+
+      nav ul li {
+        width: 100%;
+        text-align: center;
+        margin: 0.5rem 0;
+      }
+
+      nav ul li a {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .auth-buttons {
+        justify-content: center;
+        width: 100%;
+        margin-top: 1rem;
+        flex-wrap: nowrap;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .features {
+        margin: 1rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-btn {
+        font-size: 0.85rem;
+        padding: 0.6rem 1rem;
+        min-width: fit-content;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .auth-buttons {
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: nowrap;
+      }
+
+      .auth-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.8rem;
+        min-width: 70px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      .logo-img {
+        width: 35px;
+        height: 35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="ScholarConnect Logo" class="logo-img">
+        <span><span style="color:#FFD700;">Scholar</span><span style="color:white;">Connect</span></span>
+      </div>
+      <div class="menu-toggle" id="menu-toggle">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    
+    <div class="nav-center" id="nav-center">
+      <ul id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="publications.html">Publications</a></li>
+      </ul>
+      
+      <div class="auth-buttons">
+        <a href="login.html" class="auth-btn login-btn">Login</a>
+        <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to ScholarConnect</h1>
+    <p>
+      Empowering high school students in Central Asia to collaborate with real-world researchers, 
+      gain invaluable experience, and publish meaningful work that makes a difference.
+    </p>
+    <a href="programs.html" class="cta-button">Start Your Journey</a>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>Why Choose ScholarConnect?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3>Real Research</h3>
+        <p>Work alongside experienced researchers on cutting-edge projects that address real-world challenges and contribute to scientific advancement.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Publish Your Work</h3>
+        <p>Get the opportunity to co-author research papers and see your contributions published in academic journals and conferences.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌟</div>
+        <h3>Mentorship</h3>
+        <p>Receive personalized guidance from expert mentors who are passionate about nurturing the next generation of researchers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3>Skill Development</h3>
+        <p>Develop critical thinking, research methodology, and academic writing skills that will serve you throughout your career.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Global Network</h3>
+        <p>Connect with like-minded peers and professionals from around the world, building relationships that last a lifetime.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Career Boost</h3>
+        <p>Enhance your university applications and career prospects with authentic research experience and published work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const navCenter = document.getElementById('nav-center');
+    
+    toggle.addEventListener('click', () => {
+      navCenter.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!toggle.contains(e.target) && !navCenter.contains(e.target)) {
+        navCenter.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

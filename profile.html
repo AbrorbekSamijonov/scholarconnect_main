@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile | ScholarConnect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #667eea 50%, #764ba2 75%, #667eea 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(163, 191, 250, 0.2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(26, 42, 68, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .logo-img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255, 215, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .logout-btn {
+      background: rgba(255, 69, 69, 0.8);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 69, 69, 0.3);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 69, 69, 1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 69, 69, 0.3);
+    }
+
+    /* Profile Container */
+    .profile-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .welcome-banner {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .welcome-banner h1 {
+      color: #1a2a44;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(45deg, #1a2a44, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-banner p {
+      color: #666;
+      font-size: 1.2rem;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-card h2 {
+      color: #1a2a44;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .info-label {
+      color: #666;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-value {
+      color: #1a2a44;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .action-btn {
+      background: linear-gradient(45deg, #FFD700, #FFB400);
+      color: #1a2a44;
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .action-btn:hover {
+      background: linear-gradient(45deg, #FFE55C, #FFC107);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #3b82f6;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Loading state */
+    .loading {
+      text-align: center;
+      padding: 4rem;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #FFD700;
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-container {
+        padding: 1rem;
+      }
+
+      .profile-card {
+        padding: 1.5rem;
+      }
+
+      .welcome-banner h1 {
+        font-size: 2rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .quick-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="ScholarConnect Logo" class="logo-img">
+        <span><span style="color:#FFD700;">Scholar</span><span style="color:white;">Connect</span></span>
+      </div>
+      
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programs.html">Our Services</a></li>
+      </ul>
+
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Loading State -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <div>Loading your profile...</div>
+  </div>
+
+  <!-- Profile Content -->
+  <div id="profile-content" class="profile-container hidden">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <h1 id="welcome-name">Welcome back!</h1>
+      <p>Your research journey continues here</p>
+    </div>
+
+    <!-- Profile Grid -->
+    <div class="profile-grid">
+      <!-- User Info Card -->
+      <div class="profile-card">
+        <h2>👤 Profile Information</h2>
+        
+        <div class="info-group">
+          <div class="info-label">Full Name</div>
+          <div class="info-value" id="user-name">-</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Email Address</div>
+          <div class="info-value" id="user-email">-</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Country</div>
+          <div class="info-value" id="user-country">-</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Grade Level</div>
+          <div class="info-value" id="user-grade">-</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">School</div>
+          <div class="info-value" id="user-school">-</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Research Interests</div>
+          <div class="info-value" id="user-interests">-</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Member Since</div>
+          <div class="info-value" id="member-since">-</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Card -->
+      <div class="profile-card">
+        <h2>🚀 Quick Actions</h2>
+        
+        <div class="quick-actions">
+          <a href="programs.html" class="action-btn">
+            📚 Browse Programs
+          </a>
+          <a href="about.html" class="action-btn">
+            ℹ️ Learn More
+          </a>
+          <a href="index.html" class="action-btn">
+            🏠 Go to Homepage
+          </a>
+          <button class="action-btn" onclick="editProfile()">
+            ✏️ Edit Profile
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Account</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="days-since">0</div>
+            <div class="stat-label">Days Active</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">✅</div>
+            <div class="stat-label">Verified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// Check if user is logged in and load profile data
+document.addEventListener('DOMContentLoaded', function() {
+  loadUserProfile();
+});
+
+function loadUserProfile() {
+  const token = localStorage.getItem('authToken');
+  const userData = localStorage.getItem('user');
+
+  if (!token || !userData) {
+    alert('Please log in to access your profile.');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  try {
+    const user = JSON.parse(userData);
+    
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('profile-content').classList.remove('hidden');
+
+    // Populate user information
+    document.getElementById('welcome-name').textContent = `Welcome back, ${user.name.split(' ')[0]}!`;
+    document.getElementById('user-name').textContent = user.name || 'Not provided';
+    document.getElementById('user-email').textContent = user.email || 'Not provided';
+    document.getElementById('user-country').textContent = user.country || 'Not provided';
+    document.getElementById('user-grade').textContent = user.gradeLevel || 'Not provided';
+    document.getElementById('user-school').textContent = user.schoolName || 'Not provided';
+    
+    // Handle research interests array
+    if (user.researchInterests && user.researchInterests.length > 0) {
+      document.getElementById('user-interests').textContent = user.researchInterests.join(', ');
+    } else {
+      document.getElementById('user-interests').textContent = 'Not provided';
+    }
+
+    // Calculate days since joining
+    if (user.createdAt) {
+      const joinDate = new Date(user.createdAt);
+      const today = new Date();
+      const diffTime = Math.abs(today - joinDate);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      document.getElementById('days-since').textContent = diffDays;
+      document.getElementById('member-since').textContent = joinDate.toLocaleDateString();
+    } else {
+      document.getElementById('member-since').textContent = 'Recently';
+    }
+
+  } catch (error) {
+    console.error('Error loading user profile:', error);
+    alert('Error loading profile. Please log in again.');
+    localStorage.clear();
+    window.location.href = 'login.html';
+  }
+}
+
+function logout() {
+  if (confirm('Are you sure you want to logout?')) {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
+    alert('You have been logged out successfully.');
+    window.location.href = 'login.html';
+  }
+}
+
+function editProfile() {
+  alert('Profile editing feature coming soon! You can update your information by contacting support.');
+}
+
+// Add floating animation to cards
+const cards = document.querySelectorAll('.profile-card');
+cards.forEach((card, index) => {
+  setInterval(() => {
+    card.style.transform = `translateY(${Math.sin((Date.now() / 3000) + index) * 3}px)`;
+  }, 50);
+});
+</script>
+</body>
+</html>

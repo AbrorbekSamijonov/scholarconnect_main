@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Publications | ScholarConnect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #667eea 50%, #764ba2 75%, #667eea 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(163, 191, 250, 0.2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background: rgba(26, 42, 68, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .logo-img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+      transition: all 0.3s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle div {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+      margin: 4px 0;
+      transition: 0.4s;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255, 215, 0, 0.3); /* golden hover */
+      font-size: 1.15rem;
+    }
+
+    nav ul li a.active {
+      background: #dec014;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* AUTH BUTTONS */
+    .auth-buttons {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .auth-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .login-btn {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: transparent;
+    }
+
+    .login-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .signup-btn {
+      background: linear-gradient(45deg, #FFD700, #FFB400);
+      color: #1a2a44;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    }
+
+    .main-container {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      text-align: center;
+      color: white;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #FFD700, #FFB400);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      font-size: 1.1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 50px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-box:focus {
+      border-color: #FFD700;
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+    }
+
+    .upload-btn {
+      background: linear-gradient(45deg, #FFD700, #FFB400);
+      color: #1a2a44;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .upload-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .categories-sidebar {
+      background: #f8f9fa;
+      padding: 2rem;
+      border-right: 1px solid #e0e0e0;
+    }
+
+    .categories-sidebar h3 {
+      color: #1a2a44;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .category-list { list-style: none; }
+
+    .category-item { margin-bottom: 0.5rem; }
+
+    .category-link {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: #444;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .category-link:hover {
+      background: #e9ecef;
+      color: #1a2a44;
+    }
+
+    .category-link.active {
+      background: #FFD700;
+      color: #1a2a44;
+      font-weight: 600;
+    }
+
+    .publications-area { padding: 2rem; }
+
+    .publications-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .publications-header h2 {
+      color: #1a2a44;
+      font-size: 2rem;
+    }
+
+    .results-count {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .publications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .publication-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .publication-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .publication-preview {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #FFD700;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .publication-preview::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%),
+        linear-gradient(-45deg, transparent 40%, rgba(255, 215, 0, 0.1) 50%, transparent 60%);
+    }
+
+    .publication-info { padding: 1.5rem; }
+
+    .publication-title {
+      color: #1a2a44;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .publication-author {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .publication-date {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .publication-category {
+      display: inline-block;
+      background: #FFD700;
+      color: #1a2a44;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+      animation: modalShow 0.3s ease;
+    }
+
+    @keyframes modalShow {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #888;
+    }
+
+    .close:hover { color: #000; }
+
+    .modal h2 {
+      color: #1a2a44;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #1a2a44;
+      font-weight: 500;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #FFD700;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #FFD700, #FFB400);
+      color: #1a2a44;
+      font-weight: bold;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f8f9fa;
+      color: #666;
+      border: 2px solid #e0e0e0;
+    }
+
+    .btn-secondary:hover {
+      background: #e9ecef;
+      color: #1a2a44;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+
+    .loading::after {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #FFD700;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+
+    .no-results h3 {
+      color: #1a2a44;
+      margin-bottom: 1rem;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .nav-container {
+        width: 100%;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-center {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav-center.active {
+        display: flex;
+      }
+
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+      }
+
+      nav ul li {
+        width: 100%;
+        text-align: center;
+        margin: 0.5rem 0;
+      }
+
+      nav ul li a {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .auth-buttons {
+        justify-content: center;
+        width: 100%;
+        margin-top: 1rem;
+        flex-wrap: nowrap;
+      }
+
+      .page-header h1 { font-size: 2.5rem; }
+      .search-container { flex-direction: column; gap: 1rem; }
+      .upload-btn { width: 100%; text-align: center; }
+      .content-layout { grid-template-columns: 1fr; }
+      .categories-sidebar { border-right: none; border-bottom: 1px solid #e0e0e0; }
+      .publications-grid { grid-template-columns: 1fr; }
+      .modal-content { width: 95%; margin: 10% auto; }
+
+      .auth-btn {
+        font-size: 0.85rem;
+        padding: 0.6rem 1rem;
+        min-width: fit-content;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .auth-buttons {
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: nowrap;
+      }
+
+      .auth-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.8rem;
+        min-width: 70px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      .logo-img {
+        width: 35px;
+        height: 35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="ScholarConnect Logo" class="logo-img">
+        <span><span style="color:#FFD700;">Scholar</span><span style="color:white;">Connect</span></span>
+      </div>
+      <div class="menu-toggle" id="menu-toggle">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    
+    <div class="nav-center" id="nav-center">
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="publications.html" class="active">Publications</a></li>
+      </ul>
+      
+      <div class="auth-buttons">
+        <a href="login.html" class="auth-btn login-btn">Login</a>
+        <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <div class="page-header">
+      <h1>Publications</h1>
+      <p>Discover research papers, articles, and books from our ScholarConnect community</p>
+    </div>
+
+    <div class="search-container">
+      <input type="text" class="search-box" id="search-box" placeholder="Search by title, author, or keywords...">
+      <button class="upload-btn" id="upload-btn">📤 Upload Publication</button>
+    </div>
+
+    <div class="content-layout">
+      <div class="categories-sidebar">
+        <h3>Categories</h3>
+        <ul class="category-list">
+          <li class="category-item">
+            <a href="#" class="category-link active" data-category="all">All Publications</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="biology">Biology</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="chemistry">Chemistry</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="computer-science">Computer Science</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="economics">Economics</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="history">History</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="mathematics">Mathematics</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="physics">Physics</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="psychology">Psychology</a>
+          </li>
+          <li class="category-item">
+            <a href="#" class="category-link" data-category="sociology">Sociology</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="publications-area">
+        <div class="publications-header">
+          <h2 id="category-title">All Publications</h2>
+          <div class="results-count" id="results-count">Loading...</div>
+        </div>
+        
+        <div class="publications-grid" id="publications-grid">
+          <div class="loading">Loading publications...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="upload-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="close-modal">&times;</span>
+      <h2>Upload New Publication</h2>
+      <form id="upload-form">
+        <div class="form-group">
+          <label for="pub-title">Publication Title</label>
+          <input type="text" id="pub-title" name="title" required>
+        </div>
+        <div class="form-group">
+          <label for="pub-author">Author Name</label>
+          <input type="text" id="pub-author" name="author" required>
+        </div>
+        <div class="form-group">
+          <label for="pub-date">Publication Date</label>
+          <input type="date" id="pub-date" name="date" required>
+        </div>
+        <div class="form-group">
+          <label for="pub-category">Category</label>
+          <select id="pub-category" name="category" required>
+            <option value="">Select Category</option>
+            <option value="biology">Biology</option>
+            <option value="chemistry">Chemistry</option>
+            <option value="computer-science">Computer Science</option>
+            <option value="economics">Economics</option>
+            <option value="history">History</option>
+            <option value="mathematics">Mathematics</option>
+            <option value="physics">Physics</option>
+            <option value="psychology">Psychology</option>
+            <option value="sociology">Sociology</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pub-file">Upload Document</label>
+          <input type="file" id="pub-file" name="file" accept=".pdf,.doc,.docx" required>
+        </div>
+        <div class="form-buttons">
+          <button type="button" class="btn btn-secondary" id="cancel-upload">Cancel</button>
+          <button type="submit" class="btn btn-primary">Upload Publication</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const defaultData = [
+      { title: "Quantum Computing Applications in Cryptography", author: "Dr. Sarah Chen", date: "2024-03-15", category: "computer-science", icon: "💻" },
+      { title: "CRISPR Gene Editing: Ethical Implications", author: "Prof. Michael Rodriguez", date: "2024-02-28", category: "biology", icon: "🧬" },
+      { title: "Climate Change and Economic Growth", author: "Dr. Anna Petrov", date: "2024-01-20", category: "economics", icon: "📊" },
+      { title: "Neural Networks in Pattern Recognition", author: "Dr. James Liu", date: "2024-03-10", category: "computer-science", icon: "🧠" },
+      { title: "Photosynthesis Efficiency in Desert Plants", author: "Dr. Maria Santos", date: "2024-02-15", category: "biology", icon: "🌱" },
+      { title: "Behavioral Economics and Decision Making", author: "Prof. David Kim", date: "2024-01-25", category: "economics", icon: "💰" },
+      { title: "The Fall of the Roman Empire: New Perspectives", author: "Dr. Elena Volkov", date: "2024-03-05", category: "history", icon: "🏛️" },
+      { title: "Topology in Modern Mathematics", author: "Prof. Ahmed Hassan", date: "2024-02-20", category: "mathematics", icon: "📐" },
+      { title: "Quantum Entanglement and Information Theory", author: "Dr. Sophie Müller", date: "2024-03-12", category: "physics", icon: "⚛️" },
+      { title: "Social Media Impact on Adolescent Psychology", author: "Dr. Rachel Thompson", date: "2024-02-10", category: "psychology", icon: "🧠" },
+      { title: "Urban Sociology in the 21st Century", author: "Prof. Carlos Mendez", date: "2024-01-30", category: "sociology", icon: "🏙️" },
+      { title: "Organic Chemistry: Green Synthesis Methods", author: "Dr. Yuki Tanaka", date: "2024-03-08", category: "chemistry", icon: "🧪" },
+      { title: "Machine Learning in Medical Diagnosis", author: "Dr. Priya Sharma", date: "2024-02-25", category: "computer-science", icon: "🔬" },
+      { title: "Evolutionary Biology and Adaptation", author: "Prof. Robert Johnson", date: "2024-01-15", category: "biology", icon: "🦕" },
+      { title: "Medieval History: Trade Routes and Commerce", author: "Dr. Isabella Romano", date: "2024-03-01", category: "history", icon: "⚔️" }
+    ];
+
+    let publicationsData = [];
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let filteredPublications = [];
+
+    function initializeData() {
+      const stored = sessionStorage.getItem('publicationsData');
+      if (stored) {
+        publicationsData = JSON.parse(stored);
+      } else {
+        publicationsData = [...defaultData];
+        saveData();
+      }
+    }
+
+    function saveData() {
+      sessionStorage.setItem('publicationsData', JSON.stringify(publicationsData));
+    }
+
+    function titleToFileName(title) {
+      return title.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, '_') + '.html';
+    }
+
+    function getCategoryIcon(category) {
+      const icons = {
+        'biology': '🧬', 'chemistry': '🧪', 'computer-science': '💻',
+        'economics': '📊', 'history': '🏛️', 'mathematics': '📐',
+        'physics': '⚛️', 'psychology': '🧠', 'sociology': '🏙️'
+      };
+      return icons[category] || '📄';
+    }
+
+    function filterPublications() {
+      filteredPublications = publicationsData.filter(pub => {
+        const matchesCategory = currentCategory === 'all' || pub.category === currentCategory;
+        const matchesSearch = searchQuery === '' || 
+          pub.title.toLowerCase().includes(searchQuery) ||
+          pub.author.toLowerCase().includes(searchQuery);
+        return matchesCategory && matchesSearch;
+      });
+      filteredPublications.sort((a, b) => new Date(b.date) - new Date(a.date));
+      renderPublications();
+    }
+
+    function renderPublications() {
+      const count = filteredPublications.length;
+      document.getElementById('results-count').textContent = `${count} publication${count !== 1 ? 's' : ''} found`;
+
+      const grid = document.getElementById('publications-grid');
+      if (count === 0) {
+        grid.innerHTML = '<div class="no-results"><h3>No publications found</h3><p>Try adjusting your search criteria.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = filteredPublications.map(pub => `
+        <div class="publication-card" onclick="window.location.href='${titleToFileName(pub.title)}'">
+          <div class="publication-preview"><span>${pub.icon}</span></div>
+          <div class="publication-info">
+            <h3 class="publication-title">${pub.title}</h3>
+            <p class="publication-author">by ${pub.author}</p>
+            <p class="publication-date">Published: ${new Date(pub.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <span class="publication-category">${pub.category.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Mobile menu toggle
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('nav-center').classList.toggle('active');
+    });
+
+    document.getElementById('search-box').addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase();
+      filterPublications();
+    });
+
+    document.querySelectorAll('.category-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        currentCategory = link.dataset.category;
+        const titles = {'all': 'All Publications', 'biology': 'Biology', 'chemistry': 'Chemistry', 'computer-science': 'Computer Science', 'economics': 'Economics', 'history': 'History', 'mathematics': 'Mathematics', 'physics': 'Physics', 'psychology': 'Psychology', 'sociology': 'Sociology'};
+        document.getElementById('category-title').textContent = titles[currentCategory];
+        filterPublications();
+      });
+    });
+
+    const modal = document.getElementById('upload-modal');
+    document.getElementById('upload-btn').addEventListener('click', () => modal.style.display = 'block');
+    document.getElementById('close-modal').addEventListener('click', () => modal.style.display = 'none');
+    document.getElementById('cancel-upload').addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+    document.getElementById('upload-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const newPub = {
+        title: formData.get('title'),
+        author: formData.get('author'),
+        date: formData.get('date'),
+        category: formData.get('category'),
+        icon: getCategoryIcon(formData.get('category'))
+      };
+      
+      publicationsData.unshift(newPub);
+      saveData();
+      filterPublications();
+      modal.style.display = 'none';
+      e.target.reset();
+      alert('Publication uploaded successfully!');
+    });
+
+    // Initialize on page load
+    initializeData();
+    setTimeout(filterPublications, 500);
+  </script>
+</body>
+</html>
