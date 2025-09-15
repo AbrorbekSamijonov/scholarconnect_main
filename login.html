@@ -396,15 +396,15 @@ form.addEventListener('submit', async function(e) {
   loginBtn.innerHTML = 'Signing In...';
   
   try {
-    // Send login request to backend
-    const response = await fetch('http://localhost:3000/api/auth/login', {
+    // Send login request to backend - matching LoginDto
+    const response = await fetch('http://213.199.37.221:5000/api/auth/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        email: email,
-        password: password
+        Email: email,
+        Password: password
       })
     });
     
@@ -417,16 +417,61 @@ form.addEventListener('submit', async function(e) {
     // Login successful!
     console.log('Login successful:', result);
     
-    // Store user data and token
-    localStorage.setItem('authToken', result.token);
-    localStorage.setItem('user', JSON.stringify(result.user));
-    
-    // Show success message
-    alert(`Welcome back, ${result.user.name}! Login successful.`);
-    
-    // Redirect to dashboard or home page
-    // For now, let's redirect to index.html
-    window.location.href = 'profile.html';
+    // Handle backend response structure: {"message":"Logged in","redirect":"/profile.html"}
+    if (result.message && result.redirect) {
+      // Store login success indicator and create mock user data for profile page
+      localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('loginMessage', result.message);
+      
+      // Create user data for profile page (since backend doesn't return user details)
+      const userData = {
+        name: document.getElementById('email').value.split('@')[0], // Use email prefix as name
+        email: document.getElementById('email').value,
+        country: 'Not specified',
+        gradeLevel: 'Not specified',
+        schoolName: 'Not specified',
+        researchInterests: ['Not specified'],
+        createdAt: new Date().toISOString()
+      };
+      localStorage.setItem('user', JSON.stringify(userData));
+      localStorage.setItem('authToken', 'mock-token-' + Date.now()); // Mock token
+      
+      // Show success message
+      //alert(`${result.message}! Redirecting to your profile...`);
+      
+      // Redirect to the page specified by backend
+      // Fix the path issue - convert absolute path to relative
+      let redirectPath = result.redirect;
+      if (redirectPath.startsWith('/')) {
+        // Remove leading slash to make it relative to current directory
+        redirectPath = redirectPath.substring(1);
+      }
+      
+      // Debug logging
+      console.log('Redirecting to:', redirectPath);
+      console.log('Current location:', window.location.href);
+      
+      // Try redirect
+      try {
+        window.location.href = redirectPath;
+      } catch (error) {
+        console.error('Redirect error:', error);
+        // Fallback: try direct assignment
+        window.location.assign(redirectPath);
+      }
+    } else if (result.token && result.user) {
+      // Handle alternative response structure with token and user data
+      localStorage.setItem('authToken', result.token);
+      localStorage.setItem('user', JSON.stringify(result.user));
+      
+      alert(`Welcome back, ${result.user.name}! Login successful.`);
+      window.location.href = 'profile.html';
+    } else {
+      // Fallback for successful login without specific structure
+      localStorage.setItem('isLoggedIn', 'true');
+      alert('Login successful! Redirecting...');
+      window.location.href = 'profile.html';
+    }
     
   } catch (error) {
     console.error('Login error:', error);

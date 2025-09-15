@@ -687,19 +687,17 @@ form.addEventListener('submit', async function(e) {
   }
   
   try {
-    // Prepare data for backend
+    // Prepare data for backend - matching UserForCreationDTO
     const userData = {
-      name: `${data.firstName} ${data.lastName}`,
-      email: data.email,
-      password: data.password,
-      schoolName: data.school,           // Changed from 'school'
-      researchInterests: data.interests, // Changed from 'interests'  
-      gradeLevel: data.grade,         // Changed from 'grade'
-      country: data.country
+      Name: `${data.firstName} ${data.lastName}`,
+      Email: data.email,
+      Password: data.password,
+      School: data.school,
+      ResearchInterests: data.interests
     };
     
-    // Send data to backend - FIXED PORT TO 3001
-    const response = await fetch('http://localhost:3000/api/auth/register', {
+    // Send data to backend - using your API endpoint
+    const response = await fetch('http://213.199.37.221:5000/api/auth/register', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
